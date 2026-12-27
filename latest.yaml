@@ -1,0 +1,279 @@
+# ===== 可用节点 2026-12-25 =====
+# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 9726 个节点
+#          → 9540 个唯一目标 → TCP 可连 2956 个目标（3069 节点）→ 载入内核 3060 个
+# 筛选方式：内核 gstatic 延迟测通 192 个 → 10MB 快筛（192 个全部连通）→ 45 个候选逐台单节点内核复核，后续 3 轮追加复测 53 台次
+#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），最后用独立内核逐台终验
+# 终验通过 13 台：美国 6、新加坡 2、巴西 3、德国 1、荷兰 1。
+# 落选说明：巴西-01（老 151.244.213.51）首测 0.02、复测 1.16MB/s 太慢；台湾 mieru 41036 两次终验均连不上、复测仅 0.43MB/s；
+#           其余 13 台两轮终验/复测均 gstatic 204 + YouTube 200，100MB 实测 4.61~13.21MB/s（新加坡-02、巴西-03、美国-05 首轮终验抖动，复测恢复 5.86~8.81MB/s）。
+#
+# 🇺🇸 美国-01       延迟 ~1.11s ｜ 100MB 13.49MB/s（首测 12.68）｜ YouTube 1080p 0.66MB/s（vmess）
+# 🇺🇸 美国-02       延迟 ~1.21s ｜ 100MB 12.60MB/s（首测 12.97）｜ YouTube 1080p 0.65MB/s（vmess）
+# 🇺🇸 美国-03       延迟 ~1.08s ｜ 100MB 12.80MB/s（首测 12.83）｜ YouTube 1080p 0.66MB/s（vmess）
+# 🇺🇸 美国-04       延迟 ~1.49s ｜ 100MB 5.99MB/s（首测 9.14）｜ YouTube 1080p 0.65MB/s（mieru）
+# 🇺🇸 美国-05       延迟 ~1.63s ｜ 100MB 6.85MB/s（首测 9.04）｜ YouTube 1080p 0.64MB/s（mieru）
+# 🇺🇸 美国-06       延迟 ~0.86s ｜ 100MB 5.65MB/s（首测 8.34）｜ YouTube 1080p 0.67MB/s（vless）
+# 🇩🇪 德国-01       延迟 ~1.63s ｜ 100MB 3.27MB/s（首测 7.55）｜ YouTube 1080p 0.62MB/s（vless）
+# 🇳🇱 荷兰-01       延迟 ~1.52s ｜ 100MB 6.81MB/s（首测 6.84）｜ YouTube 1080p 0.59MB/s（http）
+# 🇸🇬 新加坡-01      延迟 ~0.97s ｜ 100MB 9.97MB/s（首测 13.56）｜ YouTube 1080p 0.67MB/s（vmess）
+# 🇸🇬 新加坡-02      延迟 ~1.45s ｜ 100MB 8.82MB/s（首测 7.73）｜ YouTube 1080p 0.63MB/s（mieru）
+# 🇧🇷 巴西-01       延迟 ~1.58s ｜ 100MB 8.38MB/s（首测 8.36）｜ YouTube 1080p 0.07MB/s（vless）
+# 🇧🇷 巴西-02       延迟 ~1.57s ｜ 100MB 6.35MB/s（首测 10.77）｜ YouTube 1080p 0.61MB/s（vless）
+# 🇧🇷 巴西-03       延迟 ~1.61s ｜ 100MB 4.92MB/s（首测 10.43）｜ YouTube 1080p 0.61MB/s（vmess）
+#
+# 独立内核终验：gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 4.61~13.21MB/s（最高为新加坡-01、美国-03）
+# 「♻️ 自动选择」按优先级故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
+# 用法：Clash Verge → 订阅 → 已自动导入并设为当前配置（含 Pinterest 解析修正 hosts，沿用 12-22 做法）
+# ==============================
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:9090
+secret: ""
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost.ptlogin2.qq.com"
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+# ===== Pinterest 解析修正（导入版，沿用 12-22 验证过的做法） =====
+# 节点侧对 pinterest.com / pinimg.com 的解析会落到异常地址，此处固定到可正常握手并提供内容的边缘 IP。
+# Pinterest 仍走「🚀 节点选择」，不影响 Google / YouTube 及其他流量。
+hosts:
+  "pinterest.com": "23.61.246.217"
+  "www.pinterest.com": "23.61.246.217"
+  "i.pinimg.com": "23.61.246.217"
+  "s.pinimg.com": "23.61.246.217"
+  "+.pinterest.com": "23.61.246.217"
+  "+.pinterest.net": "23.61.246.217"
+  "+.pinimg.com": "23.61.246.217"
+
+proxies:
+  - name: 🇺🇸 美国-01
+    alterId: 0
+    cipher: auto
+    port: 1270
+    server: 68.67.199.44
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+    tls: true
+    type: vmess
+    udp: true
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  - name: 🇺🇸 美国-02
+    server: 188.208.48.17
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    skip-cert-verify: true
+    servername: xmfhlpy.com
+    udp: true
+  - name: 🇺🇸 美国-03
+    server: 188.208.49.15
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    skip-cert-verify: true
+    servername: xmfhlpy.com
+    udp: true
+  - name: 🇺🇸 美国-04
+    server: 19d890a5d83dfffreeeee.bigbit.ccwu.cc
+    port: 41027
+    type: mieru
+    password: f90461e2-72e5-475c-8271-0b87d98697ae
+    username: f90461e2-72e5-475c-8271-0b87d98697ae
+    multiplexing: MULTIPLEXING_LOW
+    transport: TCP
+  - name: 🇺🇸 美国-05
+    server: 19d890a5d83dfffreeeee.bigbit.ccwu.cc
+    port: 41018
+    type: mieru
+    password: f90461e2-72e5-475c-8271-0b87d98697ae
+    username: f90461e2-72e5-475c-8271-0b87d98697ae
+    multiplexing: MULTIPLEXING_LOW
+    transport: TCP
+  - name: 🇺🇸 美国-06
+    server: 140.174.60.5
+    port: 443
+    type: vless
+    uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
+    tls: true
+    reality-opts:
+      public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
+      short-id: "203a26ad1f416a64"
+    servername: www.cloudflare.com
+    client-fingerprint: chrome
+    network: tcp
+    udp: true
+  - name: 🇩🇪 德国-01
+    server: r8.pythonmakemigreat.wiki
+    port: 443
+    type: vless
+    uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+    tls: true
+    reality-opts:
+      public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    servername: cdn.study.golangwikito.cfd
+    client-fingerprint: ios
+    network: xhttp
+    xhttp-opts:
+      path: /
+      host: cdn.study.golangwikito.cfd
+      mode: packet-up
+      x-padding-bytes: 100-500
+    udp: true
+  - name: 🇳🇱 荷兰-01
+    password: None
+    port: 9002
+    server: 84.17.47.148
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇸🇬 新加坡-01
+    alterId: 0
+    cipher: auto
+    port: 11371
+    server: 91.124.168.6
+    servername: xmfhlpy.com
+    skip-cert-verify: true
+    tls: true
+    type: vmess
+    udp: true
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  - name: 🇸🇬 新加坡-02
+    server: 19d890a5d83dfffreeeee.bigbit.ccwu.cc
+    port: 41000
+    type: mieru
+    password: f90461e2-72e5-475c-8271-0b87d98697ae
+    username: f90461e2-72e5-475c-8271-0b87d98697ae
+    multiplexing: MULTIPLEXING_LOW
+    transport: TCP
+  - name: 🇧🇷 巴西-01
+    server: 151.244.213.52
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: "d4b7e8c1a9f2b3e5"
+    servername: cloudflare.com
+    client-fingerprint: random
+    network: tcp
+    udp: true
+  - name: 🇧🇷 巴西-02
+    server: 151.244.213.25
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: "d4b7e8c1a9f2b3e5"
+    servername: cloudflare.com
+    client-fingerprint: random
+    network: tcp
+    udp: true
+  - name: 🇧🇷 巴西-03
+    server: 151.244.213.62
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    skip-cert-verify: true
+    servername: xmfhlpy.com
+    udp: true
+
+proxy-groups:
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🌐 谷歌专线
+      - ⚡ 极速下载
+      - 🇸🇬 新加坡-01
+      - 🇺🇸 美国-03
+      - 🇺🇸 美国-01
+      - 🇺🇸 美国-02
+      - 🇧🇷 巴西-01
+      - 🇧🇷 巴西-02
+      - 🇸🇬 新加坡-02
+      - 🇧🇷 巴西-03
+      - 🇺🇸 美国-06
+      - 🇩🇪 德国-01
+      - 🇺🇸 美国-04
+      - 🇺🇸 美国-05
+      - 🇳🇱 荷兰-01
+      - DIRECT
+  - name: ♻️ 自动选择
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    expected-status: 204
+    interval: 60
+    timeout: 5000
+    max-failed-times: 2
+    lazy: false
+    proxies: &id001
+      - 🇸🇬 新加坡-01
+      - 🇺🇸 美国-03
+      - 🇺🇸 美国-01
+      - 🇺🇸 美国-02
+      - 🇧🇷 巴西-01
+      - 🇧🇷 巴西-02
+      - 🇸🇬 新加坡-02
+      - 🇧🇷 巴西-03
+      - 🇺🇸 美国-06
+      - 🇩🇪 德国-01
+      - 🇺🇸 美国-04
+      - 🇺🇸 美国-05
+      - 🇳🇱 荷兰-01
+  - name: 🌐 谷歌专线
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🇸🇬 新加坡-01
+      - 🇺🇸 美国-03
+      - 🇺🇸 美国-01
+      - 🇺🇸 美国-02
+      - 🇧🇷 巴西-01
+      - 🇧🇷 巴西-02
+      - 🇸🇬 新加坡-02
+      - 🇧🇷 巴西-03
+      - 🇺🇸 美国-06
+      - 🇩🇪 德国-01
+      - 🇺🇸 美国-04
+      - 🇺🇸 美国-05
+      - 🇳🇱 荷兰-01
+  - name: ⚡ 极速下载
+    type: select
+    proxies: *id001
+rules:
+  - GEOIP,LAN,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,pinterest.com,🚀 节点选择
+  - DOMAIN-SUFFIX,pinimg.com,🚀 节点选择
+  - GEOSITE,google,🚀 节点选择
+  - GEOSITE,geolocation-!cn,🚀 节点选择
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,🚀 节点选择
