@@ -1,4 +1,4 @@
-# node-sub
+# node-subhub
 
 每日筛选的可用节点订阅（Mihomo / Clash 内核，YAML 格式），自动更新。
 
@@ -10,10 +10,10 @@
 
 ## 订阅地址（国内直连，任选其一）
 
-- 主地址：`https://gh-proxy.com/https://raw.githubusercontent.com/LMCome/node-sub/main/latest-mobile.yaml`
-- 备用 1：`https://ghproxy.net/https://raw.githubusercontent.com/LMCome/node-sub/main/latest-mobile.yaml`
-- 备用 2：`https://testingcf.jsdelivr.net/gh/LMCome/node-sub@main/latest-mobile.yaml`（分支缓存最长 12 小时）
-- 备用 3：`https://gcore.jsdelivr.net/gh/LMCome/node-sub@main/latest-mobile.yaml`
+- 主地址：`https://gh-proxy.com/https://raw.githubusercontent.com/LMCome/node-subhub/main/latest-mobile.yaml`
+- 备用 1：`https://ghproxy.net/https://raw.githubusercontent.com/LMCome/node-subhub/main/latest-mobile.yaml`
+- 备用 2：`https://testingcf.jsdelivr.net/gh/LMCome/node-subhub@main/latest-mobile.yaml`（分支缓存最长 12 小时）
+- 备用 3：`https://gcore.jsdelivr.net/gh/LMCome/node-subhub@main/latest-mobile.yaml`
 
 电脑版把 `latest-mobile.yaml` 换成 `latest.yaml`。
 
