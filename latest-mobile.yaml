@@ -1,32 +1,37 @@
-# ===== 可用节点（手机/平板版 interval=300s lazy=true） 2026-12-27 =====
-# 节点更新时间: 2026-12-27 14:44
-# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 7662 个节点
-#          → 7419 个唯一目标 → TCP 可连 2222 个目标（2396 节点）→ 载入内核 2395 个
-# 筛选方式：内核 gstatic 延迟测通 367 个 → 4 路并行 10MB 快筛（364 个连通）→ 60 个候选逐台单节点内核复核
-#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），25 个全过、18 个复测再过关，最后独立内核逐台串行终验
-# 终验通过 14 台：美国 5、罗马尼亚 3、德国 2、荷兰 2、新加坡 1、波兰 1；100MB 实测 2.53~11.66MB/s（最快 德国-01、美国-01、美国-02）。
-# 落选说明：复核第一名 T0863（原美国-01，ss）终验及两次补测均连不上，节点已失效剔除；
-#           德国-03（0.85）、荷兰-03（0.81）、新加坡-02（0.04）终验虽通但速度太低未收；T0800（德国 ss）复测全挂；
-#           T0597/T0599/T0608 快筛 3.55~6.10MB/s 但 YouTube 不通；其余候选 100MB 读数为 0 或 0.1 以下未入选。
+# ===== 可用节点（手机/平板版 interval=300s lazy=true） 2026-12-28 =====
+# 节点更新时间: 2026-12-28 17:12
+# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 7295 个节点
+#          → 7062 个唯一目标 → TCP 可连 1962 个目标（2134 节点）→ 载入内核 2132 个
+# 筛选方式：内核 gstatic 延迟测通 304 个 → 4 路并行 10MB 快筛（304 个连通）→ 60 个候选逐台单节点内核复核
+#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），33 个全过、复测 31 个过关，取 20 个进入独立内核逐台串行终验
+# 终验通过 19 台：美国 9、德国 3、罗马尼亚 3、荷兰 2、丹麦 1、新加坡 1；100MB 实测 1.22~14.66MB/s（最快 德国-01 14.66、美国-01 9.15、美国-02 9.05）。
+# 落选说明：荷兰 vless T0751 复测 7.45MB/s 但终验掉到 0.18MB/s，太慢未收；
+#           德国 ss T0733、土耳其 vless T0758、socks5 T7290 等 204/100MB 不通；T0526/T0525/T0755 100MB 通但 YouTube 拉流失败；
+#           T0760/T0537 首轮复核全过但复测 YouTube 不通；其余 http 候选多在 204 或 YouTube 环节落选。
 #
-# 🇺🇸 美国-01       延迟 ~1.15s ｜ 终验 100MB 8.71MB/s ｜ YouTube 1080p 0.64MB/s（http）
-# 🇺🇸 美国-02       延迟 ~1.07s ｜ 终验 100MB 8.68MB/s ｜ YouTube 1080p 0.63MB/s（http）
-# 🇺🇸 美国-03       延迟 ~1.15s ｜ 终验 100MB 8.17MB/s ｜ YouTube 1080p 0.63MB/s（http）
-# 🇺🇸 美国-04       延迟 ~1.88s ｜ 终验 100MB 7.04MB/s ｜ YouTube 1080p 0.54MB/s（vless）
-# 🇺🇸 美国-05       延迟 ~1.18s ｜ 终验 100MB 4.16MB/s ｜ YouTube 1080p 0.64MB/s（http）
-# 🇩🇪 德国-01       延迟 ~1.23s ｜ 终验 100MB 11.66MB/s ｜ YouTube 1080p 0.65MB/s（vmess）
-# 🇩🇪 德国-02       延迟 ~1.30s ｜ 终验 100MB 6.64MB/s ｜ YouTube 1080p 0.63MB/s（vless）
-# 🇳🇱 荷兰-01       延迟 ~1.54s ｜ 终验 100MB 8.08MB/s ｜ YouTube 1080p 0.60MB/s（http）
-# 🇳🇱 荷兰-02       延迟 ~1.52s ｜ 终验 100MB 6.71MB/s ｜ YouTube 1080p 0.60MB/s（http）
-# 🇸🇬 新加坡-01      延迟 ~0.40s ｜ 终验 100MB 4.25MB/s ｜ YouTube 1080p 0.69MB/s（vless）
-# 🇷🇴 罗马尼亚-01     延迟 ~1.71s ｜ 终验 100MB 7.45MB/s ｜ YouTube 1080p 0.55MB/s（http）
-# 🇷🇴 罗马尼亚-02     延迟 ~1.82s ｜ 终验 100MB 6.94MB/s ｜ YouTube 1080p 0.60MB/s（http）
-# 🇷🇴 罗马尼亚-03     延迟 ~1.44s ｜ 终验 100MB 6.23MB/s ｜ YouTube 1080p 0.62MB/s（http）
-# 🇵🇱 波兰-01       延迟 ~1.39s ｜ 终验 100MB 2.53MB/s ｜ YouTube 1080p 0.56MB/s（vless）
+# 🇩🇪 德国-01       延迟 ~1.24s ｜ 终验 100MB 14.66MB/s ｜ YouTube 1080p 0.65MB/s（vmess）
+# 🇩🇪 德国-02       延迟 ~1.08s ｜ 终验 100MB 8.71MB/s ｜ YouTube 1080p 0.66MB/s（vless）
+# 🇩🇪 德国-03       延迟 ~0.87s ｜ 终验 100MB 2.65MB/s ｜ YouTube 1080p 0.00MB/s（ss）
+# 🇳🇱 荷兰-01       延迟 ~1.59s ｜ 终验 100MB 7.65MB/s ｜ YouTube 1080p 0.62MB/s（http）
+# 🇳🇱 荷兰-02       延迟 ~1.55s ｜ 终验 100MB 1.22MB/s ｜ YouTube 1080p 0.61MB/s（http）
+# 🇷🇴 罗马尼亚-01     延迟 ~1.60s ｜ 终验 100MB 7.47MB/s ｜ YouTube 1080p 0.62MB/s（http）
+# 🇷🇴 罗马尼亚-02     延迟 ~1.72s ｜ 终验 100MB 5.06MB/s ｜ YouTube 1080p 0.62MB/s（http）
+# 🇷🇴 罗马尼亚-03     延迟 ~1.68s ｜ 终验 100MB 3.57MB/s ｜ YouTube 1080p 0.63MB/s（http）
+# 🇩🇰 丹麦-01       延迟 ~1.38s ｜ 终验 100MB 7.84MB/s ｜ YouTube 1080p 0.63MB/s（http）
+# 🇸🇬 新加坡-01      延迟 ~2.44s ｜ 终验 100MB 3.88MB/s ｜ YouTube 1080p 0.12MB/s（http）
+# 🇺🇸 美国-01       延迟 ~1.36s ｜ 终验 100MB 9.15MB/s ｜ YouTube 1080p 0.61MB/s（http）
+# 🇺🇸 美国-02       延迟 ~1.11s ｜ 终验 100MB 9.05MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-03       延迟 ~1.09s ｜ 终验 100MB 9.01MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-04       延迟 ~1.12s ｜ 终验 100MB 8.81MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-05       延迟 ~1.15s ｜ 终验 100MB 8.70MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-06       延迟 ~1.09s ｜ 终验 100MB 8.70MB/s ｜ YouTube 1080p 0.63MB/s（http）
+# 🇺🇸 美国-07       延迟 ~1.12s ｜ 终验 100MB 8.58MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-08       延迟 ~1.07s ｜ 终验 100MB 8.41MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-09       延迟 ~1.14s ｜ 终验 100MB 5.65MB/s ｜ YouTube 1080p 0.64MB/s（http）
 #
-# 独立内核逐台终验：gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 2.53~11.66MB/s（最高 德国-01 11.66、美国-01 8.71）
+# 独立内核逐台终验：20 台候选 gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 1.22~14.66MB/s（最高 德国-01 14.66、美国-01 9.15）
 # 「♻️ 自动选择」按终验速度从高到低故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
-# DNS 加了 use-system-hosts: false：本机 hosts 今天 14:06 被写入了一条 127.0.0.1 屏蔽列表（含 google.com），不读系统 hosts 才能让 Google 正常走代理
+# DNS 保留 use-system-hosts: false，避免本机 hosts 里残留的 127.0.0.1 条目影响 Google 等域名解析
 # 用法：Clash Verge → 订阅 → 已自动导入并设为当前配置（含 Pinterest 解析修正 hosts，沿用 12-22 做法）
 # ==============================
 mixed-port: 7890
@@ -64,86 +69,45 @@ hosts:
   "+.pinimg.com": "23.61.246.217"
 
 proxies:
-  - name: 🇺🇸 美国-01
-    port: 9002
-    server: 138.199.35.207
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇺🇸 美国-02
-    password: 'null'
-    port: 9002
-    server: 138.199.35.216
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇺🇸 美国-03
-    password: 'null'
-    port: 9002
-    server: 138.199.35.214
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇺🇸 美国-04
-    server: piracy-android.video-streams.org
-    port: 443
-    type: vless
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    tls: true
-    alpn:
-      - http/1.1
-    servername: piracy-android.video-streams.org
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: piracy-android.video-streams.org
-    udp: true
-  - name: 🇺🇸 美国-05
-    port: 9002
-    server: 138.199.35.211
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
   - name: 🇩🇪 德国-01
+    server: 82.153.62.171
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     alterId: 0
     cipher: auto
-    port: 1270
-    server: 82.153.62.44
-    servername: xmfhlpy.com
-    skip-cert-verify: true
     tls: true
-    type: vmess
+    skip-cert-verify: true
+    servername: xmfhlpy.com
     udp: true
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   - name: 🇩🇪 德国-02
-    server: r8.pythonmakemigreat.wiki
-    port: 8443
+    server: 27septgerm.site
+    port: 443
     type: vless
-    uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+    uuid: 095b6e01-7358-4704-b3fe-8602840d03fb
     tls: true
     reality-opts:
-      public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    servername: cdn.study.golangwikito.cfd
-    client-fingerprint: firefox
+      public-key: cRcMHBINYhopxGeYOT1E4LPSyrsdLCd7DM3Gvns1PCU
+      short-id: "ae4e275e5d113779"
+    servername: 27septgerm.site
+    client-fingerprint: qq
     network: xhttp
     xhttp-opts:
-      path: /
-      host: cdn.study.golangwikito.cfd
-      mode: packet-up
-      x-padding-bytes: 100-500
+      path: /475773b5b7fa/a8c60ea7
+      host: 27septgerm.site
+      mode: auto
+    udp: true
+  - name: 🇩🇪 德国-03
+    server: 108.131.254.105
+    port: 443
+    type: ss
+    cipher: 2022-blake3-chacha20-poly1305
+    password: N1nfdDhh6qR5gkgv/z+AB0rU2t3zkKDM2vSWQ2kK4aU=
     udp: true
   - name: 🇳🇱 荷兰-01
     password: 'null'
     port: 9002
-    server: 84.17.47.123
+    server: 84.17.47.148
     skip-cert-verify: true
     tls: true
     type: http
@@ -156,57 +120,115 @@ proxies:
     tls: true
     type: http
     udp: true
-  - name: 🇸🇬 新加坡-01
-    server: 213.35.126.38
-    port: 443
-    type: vless
-    uuid: 9744a73b-359d-4524-818d-0935f015692c
-    tls: false
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: 213.35.126.38
-    udp: true
   - name: 🇷🇴 罗马尼亚-01
+    password: None
     port: 9002
-    server: 193.176.84.27
+    server: 193.176.84.34
     skip-cert-verify: true
     tls: true
     type: http
     udp: true
   - name: 🇷🇴 罗马尼亚-02
-    password: None
     port: 9002
-    server: 193.176.84.37
+    server: 193.176.84.16
     skip-cert-verify: true
     tls: true
     type: http
     udp: true
   - name: 🇷🇴 罗马尼亚-03
+    password: None
     port: 9002
-    server: 193.176.84.22
+    server: 193.176.84.19
     skip-cert-verify: true
     tls: true
     type: http
     udp: true
-  - name: 🇵🇱 波兰-01
-    server: 82.41.188.145
-    port: 443
-    type: vless
-    uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  - name: 🇩🇰 丹麦-01
+    port: 9002
+    server: 158.173.154.2
+    skip-cert-verify: true
     tls: true
-    reality-opts:
-      public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
-      short-id: "c03a3603d7c73b68"
-    servername: 5852aax.pl7.fernpath.top
-    client-fingerprint: chrome
-    network: xhttp
-    xhttp-opts:
-      path: /6f05d6ead046
-      host: 5852aax.pl7.fernpath.top
-      mode: auto
+    type: http
     udp: true
+  - name: 🇸🇬 新加坡-01
+    port: 443
+    server: 154.26.138.248
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-01
+    port: 443
+    server: 64.98.50.100
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-02
+    password: None
+    port: 9002
+    server: 138.199.35.220
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-03
+    port: 9002
+    server: 138.199.35.204
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-04
+    password: None
+    port: 9002
+    server: 138.199.35.211
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇺🇸 美国-05
+    password: 'null'
+    port: 9002
+    server: 138.199.35.212
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇺🇸 美国-06
+    port: 9002
+    server: 138.199.35.213
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-07
+    port: 9002
+    server: 138.199.35.205
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-08
+    password: 'null'
+    port: 9002
+    server: 138.199.35.196
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇺🇸 美国-09
+    password: 'null'
+    port: 9002
+    server: 138.199.35.206
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
 
 proxy-groups:
   - name: 🚀 节点选择
@@ -219,16 +241,21 @@ proxy-groups:
       - 🇺🇸 美国-01
       - 🇺🇸 美国-02
       - 🇺🇸 美国-03
+      - 🇺🇸 美国-04
+      - 🇩🇪 德国-02
+      - 🇺🇸 美国-05
+      - 🇺🇸 美国-06
+      - 🇺🇸 美国-07
+      - 🇺🇸 美国-08
+      - 🇩🇰 丹麦-01
       - 🇳🇱 荷兰-01
       - 🇷🇴 罗马尼亚-01
-      - 🇺🇸 美国-04
+      - 🇺🇸 美国-09
       - 🇷🇴 罗马尼亚-02
-      - 🇳🇱 荷兰-02
-      - 🇩🇪 德国-02
-      - 🇷🇴 罗马尼亚-03
       - 🇸🇬 新加坡-01
-      - 🇺🇸 美国-05
-      - 🇵🇱 波兰-01
+      - 🇷🇴 罗马尼亚-03
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-02
       - DIRECT
   - name: ♻️ 自动选择
     type: fallback
@@ -243,16 +270,21 @@ proxy-groups:
       - 🇺🇸 美国-01
       - 🇺🇸 美国-02
       - 🇺🇸 美国-03
+      - 🇺🇸 美国-04
+      - 🇩🇪 德国-02
+      - 🇺🇸 美国-05
+      - 🇺🇸 美国-06
+      - 🇺🇸 美国-07
+      - 🇺🇸 美国-08
+      - 🇩🇰 丹麦-01
       - 🇳🇱 荷兰-01
       - 🇷🇴 罗马尼亚-01
-      - 🇺🇸 美国-04
+      - 🇺🇸 美国-09
       - 🇷🇴 罗马尼亚-02
-      - 🇳🇱 荷兰-02
-      - 🇩🇪 德国-02
-      - 🇷🇴 罗马尼亚-03
       - 🇸🇬 新加坡-01
-      - 🇺🇸 美国-05
-      - 🇵🇱 波兰-01
+      - 🇷🇴 罗马尼亚-03
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-02
   - name: 🌐 谷歌专线
     type: select
     proxies:
@@ -261,16 +293,21 @@ proxy-groups:
       - 🇺🇸 美国-01
       - 🇺🇸 美国-02
       - 🇺🇸 美国-03
+      - 🇺🇸 美国-04
+      - 🇩🇪 德国-02
+      - 🇺🇸 美国-05
+      - 🇺🇸 美国-06
+      - 🇺🇸 美国-07
+      - 🇺🇸 美国-08
+      - 🇩🇰 丹麦-01
       - 🇳🇱 荷兰-01
       - 🇷🇴 罗马尼亚-01
-      - 🇺🇸 美国-04
+      - 🇺🇸 美国-09
       - 🇷🇴 罗马尼亚-02
-      - 🇳🇱 荷兰-02
-      - 🇩🇪 德国-02
-      - 🇷🇴 罗马尼亚-03
       - 🇸🇬 新加坡-01
-      - 🇺🇸 美国-05
-      - 🇵🇱 波兰-01
+      - 🇷🇴 罗马尼亚-03
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-02
   - name: ⚡ 极速下载
     type: select
     proxies: *id001

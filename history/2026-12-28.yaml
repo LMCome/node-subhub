@@ -1,0 +1,322 @@
+# ===== 可用节点 2026-12-28 =====
+# 节点更新时间: 2026-12-28 17:12
+# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 7295 个节点
+#          → 7062 个唯一目标 → TCP 可连 1962 个目标（2134 节点）→ 载入内核 2132 个
+# 筛选方式：内核 gstatic 延迟测通 304 个 → 4 路并行 10MB 快筛（304 个连通）→ 60 个候选逐台单节点内核复核
+#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），33 个全过、复测 31 个过关，取 20 个进入独立内核逐台串行终验
+# 终验通过 19 台：美国 9、德国 3、罗马尼亚 3、荷兰 2、丹麦 1、新加坡 1；100MB 实测 1.22~14.66MB/s（最快 德国-01 14.66、美国-01 9.15、美国-02 9.05）。
+# 落选说明：荷兰 vless T0751 复测 7.45MB/s 但终验掉到 0.18MB/s，太慢未收；
+#           德国 ss T0733、土耳其 vless T0758、socks5 T7290 等 204/100MB 不通；T0526/T0525/T0755 100MB 通但 YouTube 拉流失败；
+#           T0760/T0537 首轮复核全过但复测 YouTube 不通；其余 http 候选多在 204 或 YouTube 环节落选。
+#
+# 🇩🇪 德国-01       延迟 ~1.24s ｜ 终验 100MB 14.66MB/s ｜ YouTube 1080p 0.65MB/s（vmess）
+# 🇩🇪 德国-02       延迟 ~1.08s ｜ 终验 100MB 8.71MB/s ｜ YouTube 1080p 0.66MB/s（vless）
+# 🇩🇪 德国-03       延迟 ~0.87s ｜ 终验 100MB 2.65MB/s ｜ YouTube 1080p 0.00MB/s（ss）
+# 🇳🇱 荷兰-01       延迟 ~1.59s ｜ 终验 100MB 7.65MB/s ｜ YouTube 1080p 0.62MB/s（http）
+# 🇳🇱 荷兰-02       延迟 ~1.55s ｜ 终验 100MB 1.22MB/s ｜ YouTube 1080p 0.61MB/s（http）
+# 🇷🇴 罗马尼亚-01     延迟 ~1.60s ｜ 终验 100MB 7.47MB/s ｜ YouTube 1080p 0.62MB/s（http）
+# 🇷🇴 罗马尼亚-02     延迟 ~1.72s ｜ 终验 100MB 5.06MB/s ｜ YouTube 1080p 0.62MB/s（http）
+# 🇷🇴 罗马尼亚-03     延迟 ~1.68s ｜ 终验 100MB 3.57MB/s ｜ YouTube 1080p 0.63MB/s（http）
+# 🇩🇰 丹麦-01       延迟 ~1.38s ｜ 终验 100MB 7.84MB/s ｜ YouTube 1080p 0.63MB/s（http）
+# 🇸🇬 新加坡-01      延迟 ~2.44s ｜ 终验 100MB 3.88MB/s ｜ YouTube 1080p 0.12MB/s（http）
+# 🇺🇸 美国-01       延迟 ~1.36s ｜ 终验 100MB 9.15MB/s ｜ YouTube 1080p 0.61MB/s（http）
+# 🇺🇸 美国-02       延迟 ~1.11s ｜ 终验 100MB 9.05MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-03       延迟 ~1.09s ｜ 终验 100MB 9.01MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-04       延迟 ~1.12s ｜ 终验 100MB 8.81MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-05       延迟 ~1.15s ｜ 终验 100MB 8.70MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-06       延迟 ~1.09s ｜ 终验 100MB 8.70MB/s ｜ YouTube 1080p 0.63MB/s（http）
+# 🇺🇸 美国-07       延迟 ~1.12s ｜ 终验 100MB 8.58MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-08       延迟 ~1.07s ｜ 终验 100MB 8.41MB/s ｜ YouTube 1080p 0.64MB/s（http）
+# 🇺🇸 美国-09       延迟 ~1.14s ｜ 终验 100MB 5.65MB/s ｜ YouTube 1080p 0.64MB/s（http）
+#
+# 独立内核逐台终验：20 台候选 gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 1.22~14.66MB/s（最高 德国-01 14.66、美国-01 9.15）
+# 「♻️ 自动选择」按终验速度从高到低故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
+# DNS 保留 use-system-hosts: false，避免本机 hosts 里残留的 127.0.0.1 条目影响 Google 等域名解析
+# 用法：Clash Verge → 订阅 → 已自动导入并设为当前配置（含 Pinterest 解析修正 hosts，沿用 12-22 做法）
+# ==============================
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:9090
+secret: ""
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  use-system-hosts: false
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost.ptlogin2.qq.com"
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+# ===== Pinterest 解析修正（导入版，沿用 12-22 验证过的做法） =====
+# 节点侧对 pinterest.com / pinimg.com 的解析会落到异常地址，此处固定到可正常握手并提供内容的边缘 IP。
+# Pinterest 仍走「🚀 节点选择」，不影响 Google / YouTube 及其他流量。
+hosts:
+  "pinterest.com": "23.61.246.217"
+  "www.pinterest.com": "23.61.246.217"
+  "i.pinimg.com": "23.61.246.217"
+  "s.pinimg.com": "23.61.246.217"
+  "+.pinterest.com": "23.61.246.217"
+  "+.pinterest.net": "23.61.246.217"
+  "+.pinimg.com": "23.61.246.217"
+
+proxies:
+  - name: 🇩🇪 德国-01
+    server: 82.153.62.171
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    skip-cert-verify: true
+    servername: xmfhlpy.com
+    udp: true
+  - name: 🇩🇪 德国-02
+    server: 27septgerm.site
+    port: 443
+    type: vless
+    uuid: 095b6e01-7358-4704-b3fe-8602840d03fb
+    tls: true
+    reality-opts:
+      public-key: cRcMHBINYhopxGeYOT1E4LPSyrsdLCd7DM3Gvns1PCU
+      short-id: "ae4e275e5d113779"
+    servername: 27septgerm.site
+    client-fingerprint: qq
+    network: xhttp
+    xhttp-opts:
+      path: /475773b5b7fa/a8c60ea7
+      host: 27septgerm.site
+      mode: auto
+    udp: true
+  - name: 🇩🇪 德国-03
+    server: 108.131.254.105
+    port: 443
+    type: ss
+    cipher: 2022-blake3-chacha20-poly1305
+    password: N1nfdDhh6qR5gkgv/z+AB0rU2t3zkKDM2vSWQ2kK4aU=
+    udp: true
+  - name: 🇳🇱 荷兰-01
+    password: 'null'
+    port: 9002
+    server: 84.17.47.148
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇳🇱 荷兰-02
+    port: 9002
+    server: 84.17.47.125
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇷🇴 罗马尼亚-01
+    password: None
+    port: 9002
+    server: 193.176.84.34
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇷🇴 罗马尼亚-02
+    port: 9002
+    server: 193.176.84.16
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇷🇴 罗马尼亚-03
+    password: None
+    port: 9002
+    server: 193.176.84.19
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇩🇰 丹麦-01
+    port: 9002
+    server: 158.173.154.2
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇸🇬 新加坡-01
+    port: 443
+    server: 154.26.138.248
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-01
+    port: 443
+    server: 64.98.50.100
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-02
+    password: None
+    port: 9002
+    server: 138.199.35.220
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-03
+    port: 9002
+    server: 138.199.35.204
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-04
+    password: None
+    port: 9002
+    server: 138.199.35.211
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇺🇸 美国-05
+    password: 'null'
+    port: 9002
+    server: 138.199.35.212
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇺🇸 美国-06
+    port: 9002
+    server: 138.199.35.213
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-07
+    port: 9002
+    server: 138.199.35.205
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-08
+    password: 'null'
+    port: 9002
+    server: 138.199.35.196
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇺🇸 美国-09
+    password: 'null'
+    port: 9002
+    server: 138.199.35.206
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+
+proxy-groups:
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🌐 谷歌专线
+      - ⚡ 极速下载
+      - 🇩🇪 德国-01
+      - 🇺🇸 美国-01
+      - 🇺🇸 美国-02
+      - 🇺🇸 美国-03
+      - 🇺🇸 美国-04
+      - 🇩🇪 德国-02
+      - 🇺🇸 美国-05
+      - 🇺🇸 美国-06
+      - 🇺🇸 美国-07
+      - 🇺🇸 美国-08
+      - 🇩🇰 丹麦-01
+      - 🇳🇱 荷兰-01
+      - 🇷🇴 罗马尼亚-01
+      - 🇺🇸 美国-09
+      - 🇷🇴 罗马尼亚-02
+      - 🇸🇬 新加坡-01
+      - 🇷🇴 罗马尼亚-03
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-02
+      - DIRECT
+  - name: ♻️ 自动选择
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    expected-status: 204
+    interval: 60
+    timeout: 5000
+    max-failed-times: 2
+    lazy: false
+    proxies: &id001
+      - 🇩🇪 德国-01
+      - 🇺🇸 美国-01
+      - 🇺🇸 美国-02
+      - 🇺🇸 美国-03
+      - 🇺🇸 美国-04
+      - 🇩🇪 德国-02
+      - 🇺🇸 美国-05
+      - 🇺🇸 美国-06
+      - 🇺🇸 美国-07
+      - 🇺🇸 美国-08
+      - 🇩🇰 丹麦-01
+      - 🇳🇱 荷兰-01
+      - 🇷🇴 罗马尼亚-01
+      - 🇺🇸 美国-09
+      - 🇷🇴 罗马尼亚-02
+      - 🇸🇬 新加坡-01
+      - 🇷🇴 罗马尼亚-03
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-02
+  - name: 🌐 谷歌专线
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🇩🇪 德国-01
+      - 🇺🇸 美国-01
+      - 🇺🇸 美国-02
+      - 🇺🇸 美国-03
+      - 🇺🇸 美国-04
+      - 🇩🇪 德国-02
+      - 🇺🇸 美国-05
+      - 🇺🇸 美国-06
+      - 🇺🇸 美国-07
+      - 🇺🇸 美国-08
+      - 🇩🇰 丹麦-01
+      - 🇳🇱 荷兰-01
+      - 🇷🇴 罗马尼亚-01
+      - 🇺🇸 美国-09
+      - 🇷🇴 罗马尼亚-02
+      - 🇸🇬 新加坡-01
+      - 🇷🇴 罗马尼亚-03
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-02
+  - name: ⚡ 极速下载
+    type: select
+    proxies: *id001
+rules:
+  - GEOIP,LAN,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,pinterest.com,🚀 节点选择
+  - DOMAIN-SUFFIX,pinimg.com,🚀 节点选择
+  - GEOSITE,google,🚀 节点选择
+  - GEOSITE,geolocation-!cn,🚀 节点选择
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,🚀 节点选择
