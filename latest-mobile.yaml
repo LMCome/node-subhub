@@ -1,35 +1,24 @@
-# ===== 可用节点（手机/平板版 interval=300s lazy=true） 2026-12-30 =====
-# 节点更新时间: 2026-12-30 07:44
-# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 9158 个节点
-#          → 8906 个唯一目标 → TCP 可连 3325 个目标（3545 节点）→ 载入内核 3533 个
-# 筛选方式：内核 gstatic 延迟测通 403 个 → 4 路并行 10MB 快筛（247 个连通）→ 60 个候选逐台单节点内核复核
-#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），53 个全过、复测 53 个过关，取 20 个进入独立内核逐台串行终验
-# 终验通过 20 台：CLOUDFLARE 3、荷兰 13、德国 4；100MB 实测 7.74~15.49MB/s（最快 CLOUDFLARE-01 15.49）。
-# 终验候选 20 台，0 台未达到 204/YouTube/1MB/s 门槛落选；本批由杭州服务器每日自动筛选并发布到 LMCome/node-subhub。
+# ===== 可用节点（手机/平板版 interval=300s lazy=true） 2026-12-31 =====
+# 节点更新时间: 2026-12-31 07:48
+# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 9051 个节点
+#          → 8804 个唯一目标 → TCP 可连 3304 个目标（3513 节点）→ 载入内核 3504 个
+# 筛选方式：内核 gstatic 延迟测通 295 个 → 4 路并行 10MB 快筛（223 个连通）→ 60 个候选逐台单节点内核复核
+#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），53 个全过、复测 52 个过关，取 30 个进入独立内核逐台串行终验
+# 终验候选 30 台，23 台通过基础门槛（gstatic 204 / YouTube 200 / 100MB≥1MB/s）。
+# 本批发布 7 台：荷兰 2、EE 1、德国 2、波兰 1、俄罗斯 1；100MB 实测 8.41~13.16MB/s（最快 荷兰-01 13.16）。
+# 本批模式：综合质量优选（安全加密协议 + 证书校验或Reality + 100MB≥5MB/s + 登录站(Google/GitHub/微软)全部可达且平均≤2.5s + gstatic≤2.5s + YouTube 1080p拉流≥0.15MB/s）；7 台达标，按综合分选 7 台。
+# 本批由杭州服务器每日自动筛选并发布到 LMCome/node-subhub。
 #
-# 🌐 CLOUDFLARE-01 延迟 ~1.16s ｜ 终验 100MB 15.49MB/s ｜ YouTube 1080p 0.00MB/s（http）
-# 🌐 CLOUDFLARE-02 延迟 ~1.03s ｜ 终验 100MB 13.42MB/s ｜ YouTube 1080p 0.00MB/s（http）
-# 🌐 CLOUDFLARE-03 延迟 ~1.29s ｜ 终验 100MB 11.69MB/s ｜ YouTube 1080p 0.00MB/s（http）
-# 🇳🇱 荷兰-01       延迟 ~1.33s ｜ 终验 100MB 13.72MB/s ｜ YouTube 1080p 0.64MB/s（http）
-# 🇳🇱 荷兰-02       延迟 ~1.28s ｜ 终验 100MB 13.38MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇳🇱 荷兰-03       延迟 ~1.14s ｜ 终验 100MB 13.36MB/s ｜ YouTube 1080p 0.67MB/s（http）
-# 🇳🇱 荷兰-04       延迟 ~1.37s ｜ 终验 100MB 12.69MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇳🇱 荷兰-05       延迟 ~1.14s ｜ 终验 100MB 12.40MB/s ｜ YouTube 1080p 0.67MB/s（http）
-# 🇳🇱 荷兰-06       延迟 ~1.30s ｜ 终验 100MB 11.68MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇳🇱 荷兰-07       延迟 ~1.04s ｜ 终验 100MB 11.53MB/s ｜ YouTube 1080p 0.67MB/s（http）
-# 🇳🇱 荷兰-08       延迟 ~1.25s ｜ 终验 100MB 11.52MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇳🇱 荷兰-09       延迟 ~1.32s ｜ 终验 100MB 11.49MB/s ｜ YouTube 1080p 0.67MB/s（http）
-# 🇳🇱 荷兰-10       延迟 ~1.18s ｜ 终验 100MB 11.17MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇳🇱 荷兰-11       延迟 ~1.48s ｜ 终验 100MB 11.14MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇳🇱 荷兰-12       延迟 ~1.35s ｜ 终验 100MB 10.97MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇳🇱 荷兰-13       延迟 ~2.23s ｜ 终验 100MB 10.64MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇩🇪 德国-01       延迟 ~1.11s ｜ 终验 100MB 13.40MB/s ｜ YouTube 1080p 0.67MB/s（http）
-# 🇩🇪 德国-02       延迟 ~1.14s ｜ 终验 100MB 9.74MB/s ｜ YouTube 1080p 0.66MB/s（http）
-# 🇩🇪 德国-03       延迟 ~1.15s ｜ 终验 100MB 8.98MB/s ｜ YouTube 1080p 0.67MB/s（http）
-# 🇩🇪 德国-04       延迟 ~1.99s ｜ 终验 100MB 7.74MB/s ｜ YouTube 1080p 0.65MB/s（vless）
+# 🇳🇱 荷兰-01       综合分 84.8 ｜ 100MB 13.16MB/s ｜ gstatic 814ms ｜ 登录均 1111ms(3/3) ｜ YouTube 1080p 0.67MB/s ｜ VLESS+TLS
+# 🇳🇱 荷兰-02       综合分 72.0 ｜ 100MB 8.41MB/s ｜ gstatic 1084ms ｜ 登录均 1297ms(3/3) ｜ YouTube 1080p 0.66MB/s ｜ VLESS+Reality
+# 🇪🇪 EE-01       综合分 83.1 ｜ 100MB 11.80MB/s ｜ gstatic 853ms ｜ 登录均 1172ms(3/3) ｜ YouTube 1080p 0.65MB/s ｜ VLESS+TLS
+# 🇩🇪 德国-01       综合分 81.2 ｜ 100MB 9.76MB/s ｜ gstatic 701ms ｜ 登录均 814ms(3/3) ｜ YouTube 1080p 0.66MB/s ｜ SS 2022-blake3-chacha20-poly1305
+# 🇩🇪 德国-02       综合分 78.9 ｜ 100MB 10.91MB/s ｜ gstatic 626ms ｜ 登录均 1333ms(3/3) ｜ YouTube 1080p 0.67MB/s ｜ SS 2022-blake3-chacha20-poly1305
+# 🇵🇱 波兰-01       综合分 78.1 ｜ 100MB 9.33MB/s ｜ gstatic 853ms ｜ 登录均 1118ms(3/3) ｜ YouTube 1080p 0.66MB/s ｜ VLESS+Reality
+# 🇷🇺 俄罗斯-01      综合分 72.0 ｜ 100MB 8.47MB/s ｜ gstatic 1092ms ｜ 登录均 1298ms(3/3) ｜ YouTube 1080p 0.65MB/s ｜ VLESS+Reality
 #
-# 独立内核逐台终验：20 台候选 gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 7.74~15.49MB/s（最高 CLOUDFLARE-01 15.49）
-# 「♻️ 自动选择」按终验速度从高到低故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
+# 独立内核逐台终验：7 台发布节点 gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 8.41~13.16MB/s（最高 荷兰-01 13.16）
+# 「♻️ 自动选择」按综合质量分从高到低故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
 # DNS 保留 use-system-hosts: false，避免本机 hosts 里残留的 127.0.0.1 条目影响 Google 等域名解析
 # 服务器（杭州）每日 07:00 自动筛选并发布；Clash Verge 远程订阅自动更新（间隔 6 小时），无需手动导入
 # ==============================
@@ -68,173 +57,94 @@ hosts:
   "+.pinimg.com": "23.61.246.217"
 
 proxies:
-  - name: 🌐 CLOUDFLARE-01
-    port: 443
-    server: 172.64.68.89
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🌐 CLOUDFLARE-02
-    port: 443
-    server: 172.64.69.89
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🌐 CLOUDFLARE-03
-    password: 'null'
-    port: 443
-    server: 172.64.69.89
-    skip-cert-verify: true
-    tls: true
-    type: http
-    username: 'null'
   - name: 🇳🇱 荷兰-01
-    password: 'null'
-    port: 9002
-    server: 84.17.47.147
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇳🇱 荷兰-02
-    password: None
-    port: 9002
-    server: 84.17.47.149
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇳🇱 荷兰-03
-    password: 'null'
-    port: 9002
-    server: 84.17.47.148
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇳🇱 荷兰-04
-    password: 'null'
-    port: 9002
-    server: 84.17.47.123
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇳🇱 荷兰-05
-    port: 9002
-    server: 84.17.47.146
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇳🇱 荷兰-06
-    port: 9002
-    server: 84.17.47.125
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇳🇱 荷兰-07
-    password: 'null'
-    port: 9002
-    server: 84.17.47.146
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇳🇱 荷兰-08
-    password: None
-    port: 9002
-    server: 84.17.47.125
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇳🇱 荷兰-09
-    password: 'null'
-    port: 9002
-    server: 84.17.47.125
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇳🇱 荷兰-10
-    password: 'null'
-    port: 9002
-    server: 84.17.47.150
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-    username: 'null'
-  - name: 🇳🇱 荷兰-11
-    password: None
-    port: 9002
-    server: 84.17.47.148
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇳🇱 荷兰-12
-    password: None
-    port: 9002
-    server: 84.17.47.123
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇳🇱 荷兰-13
-    port: 9002
-    server: 84.17.47.124
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇩🇪 德国-01
-    password: None
-    port: 9002
-    server: 158.173.154.4
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇩🇪 德国-02
-    port: 9002
-    server: 158.173.154.4
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇩🇪 德国-03
-    port: 9002
-    server: 158.173.154.3
-    skip-cert-verify: true
-    tls: true
-    type: http
-    udp: true
-  - name: 🇩🇪 德国-04
-    server: kx7.pythonmakemigreat.wiki
-    port: 8443
     type: vless
-    uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+    network: xhttp
+    server: 84.21.189.167
+    port: 8443
+    uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+    servername: de3.relaysurf.icu
+    tls: true
+    udp: true
+    client-fingerprint: chrome
+    xhttp-opts:
+      mode: packet-up
+      path: /connect
+  - name: 🇳🇱 荷兰-02
+    server: 50.7.41.78
+    port: 443
+    type: vless
+    uuid: b8268b48-dc57-44b7-9c27-c1baa65329af
     tls: true
     reality-opts:
-      public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    servername: cdn.study.golangwikito.cfd
+      public-key: 7eBcYafWQgihIs2N94IwsLESV3GKZvS-ODPduBx5mAM
+      short-id: "b89bbfb5ea84da89"
+    servername: cloudflarestatus.com
     client-fingerprint: chrome
     network: xhttp
     xhttp-opts:
-      path: /
-      host: cdn.study.golangwikito.cfd
+      path: /account/verify
+      host: cloudflarestatus.com
+    udp: true
+  - name: 🇪🇪 EE-01
+    server: 31.77.30.239
+    port: 8443
+    type: vless
+    uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+    tls: true
+    alpn:
+      - h2
+      - http/1.1
+    servername: ee1.relayhub.icu
+    client-fingerprint: chrome
+    network: xhttp
+    xhttp-opts:
+      path: /connect
       mode: packet-up
-      x-padding-bytes: 100-500
+    udp: true
+  - name: 🇩🇪 德国-01
+    server: 47.87.181.176
+    port: 443
+    type: ss
+    cipher: 2022-blake3-chacha20-poly1305
+    password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+    udp: true
+  - name: 🇩🇪 德国-02
+    server: 47.87.184.48
+    port: 443
+    type: ss
+    cipher: 2022-blake3-chacha20-poly1305
+    password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+    udp: true
+  - name: 🇵🇱 波兰-01
+    server: 177.202.71.170
+    port: 443
+    type: vless
+    uuid: 06285b43-b428-4512-9e49-715154406d4a
+    tls: true
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: 0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA
+      short-id: "58b281371fb21d07"
+    servername: plcdn-a1.msemse.ru
+    client-fingerprint: firefox
+    network: tcp
+    udp: true
+  - name: 🇷🇺 俄罗斯-01
+    server: 95.181.173.109
+    port: 443
+    type: vless
+    uuid: 9a0080f8-1ee8-4dac-2cbd-7e9e0441a5bd
+    tls: true
+    reality-opts:
+      public-key: OoZvP3VRjc4o8yxMoFszHNQ9nc5g6cjPmUSDAPcIZn4
+      short-id: "32393ff7e17c071e"
+    servername: cloudflare.com
+    client-fingerprint: chrome
+    network: xhttp
+    xhttp-opts:
+      path: /manifest/app
+      host: cloudflare.com
     udp: true
 
 proxy-groups:
@@ -244,26 +154,13 @@ proxy-groups:
       - ♻️ 自动选择
       - 🌐 谷歌专线
       - ⚡ 极速下载
-      - 🌐 CLOUDFLARE-01
       - 🇳🇱 荷兰-01
-      - 🌐 CLOUDFLARE-02
+      - 🇪🇪 EE-01
       - 🇩🇪 德国-01
-      - 🇳🇱 荷兰-02
-      - 🇳🇱 荷兰-03
-      - 🇳🇱 荷兰-04
-      - 🇳🇱 荷兰-05
-      - 🌐 CLOUDFLARE-03
-      - 🇳🇱 荷兰-06
-      - 🇳🇱 荷兰-07
-      - 🇳🇱 荷兰-08
-      - 🇳🇱 荷兰-09
-      - 🇳🇱 荷兰-10
-      - 🇳🇱 荷兰-11
-      - 🇳🇱 荷兰-12
-      - 🇳🇱 荷兰-13
       - 🇩🇪 德国-02
-      - 🇩🇪 德国-03
-      - 🇩🇪 德国-04
+      - 🇵🇱 波兰-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-02
       - DIRECT
   - name: ♻️ 自动选择
     type: fallback
@@ -273,54 +170,35 @@ proxy-groups:
     timeout: 5000
     max-failed-times: 2
     lazy: true
-    proxies: &id001
-      - 🌐 CLOUDFLARE-01
+    proxies:
       - 🇳🇱 荷兰-01
-      - 🌐 CLOUDFLARE-02
+      - 🇪🇪 EE-01
       - 🇩🇪 德国-01
-      - 🇳🇱 荷兰-02
-      - 🇳🇱 荷兰-03
-      - 🇳🇱 荷兰-04
-      - 🇳🇱 荷兰-05
-      - 🌐 CLOUDFLARE-03
-      - 🇳🇱 荷兰-06
-      - 🇳🇱 荷兰-07
-      - 🇳🇱 荷兰-08
-      - 🇳🇱 荷兰-09
-      - 🇳🇱 荷兰-10
-      - 🇳🇱 荷兰-11
-      - 🇳🇱 荷兰-12
-      - 🇳🇱 荷兰-13
       - 🇩🇪 德国-02
-      - 🇩🇪 德国-03
-      - 🇩🇪 德国-04
+      - 🇵🇱 波兰-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-02
   - name: 🌐 谷歌专线
     type: select
     proxies:
       - ♻️ 自动选择
-      - 🌐 CLOUDFLARE-01
       - 🇳🇱 荷兰-01
-      - 🌐 CLOUDFLARE-02
+      - 🇪🇪 EE-01
       - 🇩🇪 德国-01
-      - 🇳🇱 荷兰-02
-      - 🇳🇱 荷兰-03
-      - 🇳🇱 荷兰-04
-      - 🇳🇱 荷兰-05
-      - 🌐 CLOUDFLARE-03
-      - 🇳🇱 荷兰-06
-      - 🇳🇱 荷兰-07
-      - 🇳🇱 荷兰-08
-      - 🇳🇱 荷兰-09
-      - 🇳🇱 荷兰-10
-      - 🇳🇱 荷兰-11
-      - 🇳🇱 荷兰-12
-      - 🇳🇱 荷兰-13
       - 🇩🇪 德国-02
-      - 🇩🇪 德国-03
-      - 🇩🇪 德国-04
+      - 🇵🇱 波兰-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-02
   - name: ⚡ 极速下载
     type: select
-    proxies: *id001
+    proxies:
+      - 🇳🇱 荷兰-01
+      - 🇪🇪 EE-01
+      - 🇩🇪 德国-02
+      - 🇩🇪 德国-01
+      - 🇵🇱 波兰-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-02
 rules:
   - GEOIP,LAN,DIRECT,no-resolve
   - DOMAIN-SUFFIX,pinterest.com,🚀 节点选择
