@@ -1,0 +1,143 @@
+# ===== 可用节点 2027-01-01 =====
+# 节点更新时间: 2027-01-01 07:53
+# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 8926 个节点
+#          → 8676 个唯一目标 → TCP 可连 3366 个目标（3583 节点）→ 载入内核 3572 个
+# 筛选方式：内核 gstatic 延迟测通 305 个 → 4 路并行 10MB 快筛（233 个连通）→ 60 个候选逐台单节点内核复核
+#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），54 个全过、复测 54 个过关，取 30 个进入独立内核逐台串行终验
+# 终验候选 30 台，20 台通过基础门槛（gstatic 204 / YouTube 200 / 100MB≥1MB/s）。
+# 本批发布 3 台：德国 1、俄罗斯 1、荷兰 1；100MB 实测 5.70~13.26MB/s（最快 德国-01 13.26）。
+# 本批模式：综合质量优选（安全加密协议 + 证书校验或Reality + 100MB≥5MB/s + 登录站(Google/GitHub/微软)全部可达且平均≤2.5s + gstatic≤2.5s + YouTube 1080p拉流≥0.15MB/s）；3 台达标，按综合分选 3 台。
+# 本批由杭州服务器每日自动筛选并发布到 LMCome/node-subhub。
+#
+# 🇩🇪 德国-01       综合分 86.3 ｜ 100MB 13.26MB/s ｜ gstatic 728ms ｜ 登录均 927ms(3/3) ｜ YouTube 1080p 0.66MB/s ｜ SS chacha20-ietf-poly1305
+# 🇷🇺 俄罗斯-01      综合分 64.4 ｜ 100MB 9.63MB/s ｜ gstatic 1426ms ｜ 登录均 1909ms(3/3) ｜ YouTube 1080p 0.63MB/s ｜ VLESS+TLS
+# 🇳🇱 荷兰-01       综合分 63.5 ｜ 100MB 5.70MB/s ｜ gstatic 1085ms ｜ 登录均 1339ms(3/3) ｜ YouTube 1080p 0.66MB/s ｜ VLESS+Reality
+#
+# 独立内核逐台终验：3 台发布节点 gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 5.70~13.26MB/s（最高 德国-01 13.26）
+# 「♻️ 自动选择」按综合质量分从高到低故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
+# DNS 保留 use-system-hosts: false，避免本机 hosts 里残留的 127.0.0.1 条目影响 Google 等域名解析
+# 服务器（杭州）每日 07:00 自动筛选并发布；Clash Verge 远程订阅自动更新（间隔 6 小时），无需手动导入
+# ==============================
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:9090
+secret: ""
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  use-system-hosts: false
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost.ptlogin2.qq.com"
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+# ===== Pinterest 解析修正（导入版，沿用 12-22 验证过的做法） =====
+# 节点侧对 pinterest.com / pinimg.com 的解析会落到异常地址，此处固定到可正常握手并提供内容的边缘 IP。
+# Pinterest 仍走「🚀 节点选择」，不影响 Google / YouTube 及其他流量。
+hosts:
+  "pinterest.com": "23.61.246.217"
+  "www.pinterest.com": "23.61.246.217"
+  "i.pinimg.com": "23.61.246.217"
+  "s.pinimg.com": "23.61.246.217"
+  "+.pinterest.com": "23.61.246.217"
+  "+.pinterest.net": "23.61.246.217"
+  "+.pinimg.com": "23.61.246.217"
+
+proxies:
+  - name: 🇩🇪 德国-01
+    cipher: chacha20-ietf-poly1305
+    password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+    port: 443
+    server: 130.78.27.172
+    type: ss
+    udp: true
+  - name: 🇷🇺 俄罗斯-01
+    alpn:
+      - h2
+      - http/1.1
+    client-fingerprint: firefox
+    network: ws
+    port: 443
+    server: 82.148.239.211
+    servername: de10-ru.node.aleque-cdn.net
+    tls: true
+    type: vless
+    udp: true
+    uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+    ws-opts:
+      headers:
+        Host: de10-ru.node.aleque-cdn.net
+        User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.1805 Safari/537.36 MVisionPlayer/1.0.0.0
+      path: /entry/aleque/de10
+    xudp: true
+  - name: 🇳🇱 荷兰-01
+    server: 50.7.41.78
+    port: 443
+    type: vless
+    uuid: b8268b48-dc57-44b7-9c27-c1baa65329af
+    tls: true
+    reality-opts:
+      public-key: 7eBcYafWQgihIs2N94IwsLESV3GKZvS-ODPduBx5mAM
+      short-id: "b89bbfb5ea84da89"
+    servername: cloudflarestatus.com
+    client-fingerprint: chrome
+    network: xhttp
+    xhttp-opts:
+      path: /account/verify
+      host: cloudflarestatus.com
+    udp: true
+
+proxy-groups:
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🌐 谷歌专线
+      - ⚡ 极速下载
+      - 🇩🇪 德国-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-01
+      - DIRECT
+  - name: ♻️ 自动选择
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    expected-status: 204
+    interval: 60
+    timeout: 5000
+    max-failed-times: 2
+    lazy: false
+    proxies:
+      - 🇩🇪 德国-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-01
+  - name: 🌐 谷歌专线
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🇩🇪 德国-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-01
+  - name: ⚡ 极速下载
+    type: select
+    proxies:
+      - 🇩🇪 德国-01
+      - 🇷🇺 俄罗斯-01
+      - 🇳🇱 荷兰-01
+rules:
+  - GEOIP,LAN,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,pinterest.com,🚀 节点选择
+  - DOMAIN-SUFFIX,pinimg.com,🚀 节点选择
+  - GEOSITE,google,🚀 节点选择
+  - GEOSITE,geolocation-!cn,🚀 节点选择
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,🚀 节点选择
