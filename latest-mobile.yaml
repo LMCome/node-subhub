@@ -1,20 +1,37 @@
-# ===== 可用节点（手机/平板版 interval=300s lazy=true） 2027-01-01 =====
-# 节点更新时间: 2027-01-01 07:53
-# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 8926 个节点
-#          → 8676 个唯一目标 → TCP 可连 3366 个目标（3583 节点）→ 载入内核 3572 个
-# 筛选方式：内核 gstatic 延迟测通 305 个 → 4 路并行 10MB 快筛（233 个连通）→ 60 个候选逐台单节点内核复核
-#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），54 个全过、复测 54 个过关，取 30 个进入独立内核逐台串行终验
-# 终验候选 30 台，20 台通过基础门槛（gstatic 204 / YouTube 200 / 100MB≥1MB/s）。
-# 本批发布 3 台：德国 1、俄罗斯 1、荷兰 1；100MB 实测 5.70~13.26MB/s（最快 德国-01 13.26）。
-# 本批模式：综合质量优选（安全加密协议 + 证书校验或Reality + 100MB≥5MB/s + 登录站(Google/GitHub/微软)全部可达且平均≤2.5s + gstatic≤2.5s + YouTube 1080p拉流≥0.15MB/s）；3 台达标，按综合分选 3 台。
+# ===== 可用节点（手机/平板版 interval=300s lazy=true） 2027-01-02 =====
+# 节点更新时间: 2027-01-02 07:47
+# 数据来源：14 个公开订阅/代理源（raw.githubusercontent 直连不通，走 gh-proxy 镜像抓取），解析 9060 个节点
+#          → 8813 个唯一目标 → TCP 可连 3480 个目标（3687 节点）→ 载入内核 3677 个
+# 筛选方式：内核 gstatic 延迟测通 313 个 → 4 路并行 10MB 快筛（216 个连通）→ 60 个候选逐台单节点内核复核
+#           （OVH 100MB 下载 + YouTube 页面 200 + yt-dlp 取 1080p 直链实测拉流），48 个全过、复测 46 个过关，取 30 个进入独立内核逐台串行终验
+# 终验候选 30 台，28 台通过基础门槛（gstatic 204 / YouTube 200 / 100MB≥1MB/s）。
+# 本批发布 20 台：荷兰 15、德国 4、美国 1；100MB 实测 9.65~13.94MB/s（最快 荷兰-01 13.94）。
+# 本批模式：常规速度优先（满足优选门槛的安全高速节点仅 1 台，不足 3 台，自动回退常规筛选）。
 # 本批由杭州服务器每日自动筛选并发布到 LMCome/node-subhub。
 #
-# 🇩🇪 德国-01       综合分 86.3 ｜ 100MB 13.26MB/s ｜ gstatic 728ms ｜ 登录均 927ms(3/3) ｜ YouTube 1080p 0.66MB/s ｜ SS chacha20-ietf-poly1305
-# 🇷🇺 俄罗斯-01      综合分 64.4 ｜ 100MB 9.63MB/s ｜ gstatic 1426ms ｜ 登录均 1909ms(3/3) ｜ YouTube 1080p 0.63MB/s ｜ VLESS+TLS
-# 🇳🇱 荷兰-01       综合分 63.5 ｜ 100MB 5.70MB/s ｜ gstatic 1085ms ｜ 登录均 1339ms(3/3) ｜ YouTube 1080p 0.66MB/s ｜ VLESS+Reality
+# 🇳🇱 荷兰-01       延迟 ~2.55s ｜ 终验 100MB 13.94MB/s ｜ YouTube 1080p 0.65MB/s（http）
+# 🇳🇱 荷兰-02       延迟 ~2.15s ｜ 终验 100MB 13.55MB/s ｜ YouTube 1080p 0.65MB/s（http）
+# 🇳🇱 荷兰-03       延迟 ~2.54s ｜ 终验 100MB 13.48MB/s ｜ YouTube 1080p 0.65MB/s（http）
+# 🇳🇱 荷兰-04       延迟 ~2.30s ｜ 终验 100MB 13.48MB/s ｜ YouTube 1080p 0.65MB/s（http）
+# 🇳🇱 荷兰-05       延迟 ~1.34s ｜ 终验 100MB 12.26MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇳🇱 荷兰-06       延迟 ~2.05s ｜ 终验 100MB 11.95MB/s ｜ YouTube 1080p 0.66MB/s（http）
+# 🇳🇱 荷兰-07       延迟 ~2.19s ｜ 终验 100MB 11.64MB/s ｜ YouTube 1080p 0.65MB/s（http）
+# 🇳🇱 荷兰-08       延迟 ~1.15s ｜ 终验 100MB 11.53MB/s ｜ YouTube 1080p 0.66MB/s（http）
+# 🇳🇱 荷兰-09       延迟 ~2.32s ｜ 终验 100MB 11.26MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇳🇱 荷兰-10       延迟 ~1.15s ｜ 终验 100MB 10.54MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇳🇱 荷兰-11       延迟 ~2.37s ｜ 终验 100MB 10.50MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇳🇱 荷兰-12       延迟 ~2.47s ｜ 终验 100MB 10.42MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇳🇱 荷兰-13       延迟 ~2.32s ｜ 终验 100MB 10.35MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇳🇱 荷兰-14       延迟 ~2.49s ｜ 终验 100MB 9.96MB/s ｜ YouTube 1080p 0.66MB/s（http）
+# 🇳🇱 荷兰-15       延迟 ~0.99s ｜ 终验 100MB 9.65MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇩🇪 德国-01       延迟 ~1.26s ｜ 终验 100MB 13.47MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇩🇪 德国-02       延迟 ~1.10s ｜ 终验 100MB 12.42MB/s ｜ YouTube 1080p 0.65MB/s（http）
+# 🇩🇪 德国-03       延迟 ~1.13s ｜ 终验 100MB 11.92MB/s ｜ YouTube 1080p 0.67MB/s（http）
+# 🇩🇪 德国-04       延迟 ~0.92s ｜ 终验 100MB 11.42MB/s ｜ YouTube 1080p 0.66MB/s（http）
+# 🇺🇸 美国-01       延迟 ~1.20s ｜ 终验 100MB 11.56MB/s ｜ YouTube 1080p 0.67MB/s（vmess）
 #
-# 独立内核逐台终验：3 台发布节点 gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 5.70~13.26MB/s（最高 德国-01 13.26）
-# 「♻️ 自动选择」按综合质量分从高到低故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
+# 独立内核逐台终验：20 台发布节点 gstatic 204 + YouTube 200 全过、无掉线；100MB 实测 9.65~13.94MB/s（最高 荷兰-01 13.94）
+# 「♻️ 自动选择」按终验速度从高到低故障转移（60s 测一次，连续 2 次失败自动切下一台），「⚡ 极速下载」按实测速度排序，「🌐 谷歌专线」默认跟随自动选择
 # DNS 保留 use-system-hosts: false，避免本机 hosts 里残留的 127.0.0.1 条目影响 Google 等域名解析
 # 服务器（杭州）每日 07:00 自动筛选并发布；Clash Verge 远程订阅自动更新（间隔 6 小时），无需手动导入
 # ==============================
@@ -53,48 +70,163 @@ hosts:
   "+.pinimg.com": "23.61.246.217"
 
 proxies:
-  - name: 🇩🇪 德国-01
-    cipher: chacha20-ietf-poly1305
-    password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
-    port: 443
-    server: 130.78.27.172
-    type: ss
-    udp: true
-  - name: 🇷🇺 俄罗斯-01
-    alpn:
-      - h2
-      - http/1.1
-    client-fingerprint: firefox
-    network: ws
-    port: 443
-    server: 82.148.239.211
-    servername: de10-ru.node.aleque-cdn.net
-    tls: true
-    type: vless
-    udp: true
-    uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
-    ws-opts:
-      headers:
-        Host: de10-ru.node.aleque-cdn.net
-        User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.1805 Safari/537.36 MVisionPlayer/1.0.0.0
-      path: /entry/aleque/de10
-    xudp: true
   - name: 🇳🇱 荷兰-01
-    server: 50.7.41.78
-    port: 443
-    type: vless
-    uuid: b8268b48-dc57-44b7-9c27-c1baa65329af
+    password: None
+    port: 9002
+    server: 84.17.47.149
+    skip-cert-verify: true
     tls: true
-    reality-opts:
-      public-key: 7eBcYafWQgihIs2N94IwsLESV3GKZvS-ODPduBx5mAM
-      short-id: "b89bbfb5ea84da89"
-    servername: cloudflarestatus.com
-    client-fingerprint: chrome
-    network: xhttp
-    xhttp-opts:
-      path: /account/verify
-      host: cloudflarestatus.com
+    type: http
     udp: true
+  - name: 🇳🇱 荷兰-02
+    password: None
+    port: 9002
+    server: 84.17.47.148
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-03
+    password: None
+    port: 9002
+    server: 84.17.47.146
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-04
+    port: 9002
+    server: 84.17.47.146
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-05
+    port: 9002
+    server: 84.17.47.148
+    skip-cert-verify: true
+    tls: true
+    type: http
+  - name: 🇳🇱 荷兰-06
+    password: 'null'
+    port: 9002
+    server: 84.17.47.147
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇳🇱 荷兰-07
+    password: None
+    port: 9002
+    server: 84.17.47.125
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-08
+    port: 9002
+    server: 84.17.47.124
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-09
+    password: 'null'
+    port: 9002
+    server: 84.17.47.146
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇳🇱 荷兰-10
+    password: None
+    port: 9002
+    server: 84.17.47.123
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-11
+    port: 9002
+    server: 84.17.47.125
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-12
+    port: 9002
+    server: 84.17.47.150
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-13
+    password: 'null'
+    port: 9002
+    server: 84.17.47.148
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇳🇱 荷兰-14
+    port: 9002
+    server: 84.17.47.149
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇳🇱 荷兰-15
+    password: 'null'
+    port: 9002
+    server: 84.17.47.125
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+    username: 'null'
+  - name: 🇩🇪 德国-01
+    password: 'null'
+    port: 9002
+    server: 158.173.154.1
+    skip-cert-verify: true
+    tls: true
+    type: http
+    username: 'null'
+  - name: 🇩🇪 德国-02
+    port: 9002
+    server: 158.173.154.2
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇩🇪 德国-03
+    port: 9002
+    server: 158.173.154.1
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇩🇪 德国-04
+    password: None
+    port: 9002
+    server: 158.173.154.4
+    skip-cert-verify: true
+    tls: true
+    type: http
+    udp: true
+  - name: 🇺🇸 美国-01
+    type: vmess
+    network: tcp
+    server: 31.56.102.33
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    skip-cert-verify: true
+    tls: true
+    alterId: 0
+    cipher: auto
 
 proxy-groups:
   - name: 🚀 节点选择
@@ -103,9 +235,26 @@ proxy-groups:
       - ♻️ 自动选择
       - 🌐 谷歌专线
       - ⚡ 极速下载
-      - 🇩🇪 德国-01
-      - 🇷🇺 俄罗斯-01
       - 🇳🇱 荷兰-01
+      - 🇳🇱 荷兰-02
+      - 🇳🇱 荷兰-03
+      - 🇳🇱 荷兰-04
+      - 🇩🇪 德国-01
+      - 🇩🇪 德国-02
+      - 🇳🇱 荷兰-05
+      - 🇳🇱 荷兰-06
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-07
+      - 🇺🇸 美国-01
+      - 🇳🇱 荷兰-08
+      - 🇩🇪 德国-04
+      - 🇳🇱 荷兰-09
+      - 🇳🇱 荷兰-10
+      - 🇳🇱 荷兰-11
+      - 🇳🇱 荷兰-12
+      - 🇳🇱 荷兰-13
+      - 🇳🇱 荷兰-14
+      - 🇳🇱 荷兰-15
       - DIRECT
   - name: ♻️ 自动选择
     type: fallback
@@ -116,22 +265,73 @@ proxy-groups:
     max-failed-times: 2
     lazy: true
     proxies:
-      - 🇩🇪 德国-01
-      - 🇷🇺 俄罗斯-01
       - 🇳🇱 荷兰-01
+      - 🇳🇱 荷兰-02
+      - 🇳🇱 荷兰-03
+      - 🇳🇱 荷兰-04
+      - 🇩🇪 德国-01
+      - 🇩🇪 德国-02
+      - 🇳🇱 荷兰-05
+      - 🇳🇱 荷兰-06
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-07
+      - 🇺🇸 美国-01
+      - 🇳🇱 荷兰-08
+      - 🇩🇪 德国-04
+      - 🇳🇱 荷兰-09
+      - 🇳🇱 荷兰-10
+      - 🇳🇱 荷兰-11
+      - 🇳🇱 荷兰-12
+      - 🇳🇱 荷兰-13
+      - 🇳🇱 荷兰-14
+      - 🇳🇱 荷兰-15
   - name: 🌐 谷歌专线
     type: select
     proxies:
       - ♻️ 自动选择
-      - 🇩🇪 德国-01
-      - 🇷🇺 俄罗斯-01
       - 🇳🇱 荷兰-01
+      - 🇳🇱 荷兰-02
+      - 🇳🇱 荷兰-03
+      - 🇳🇱 荷兰-04
+      - 🇩🇪 德国-01
+      - 🇩🇪 德国-02
+      - 🇳🇱 荷兰-05
+      - 🇳🇱 荷兰-06
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-07
+      - 🇺🇸 美国-01
+      - 🇳🇱 荷兰-08
+      - 🇩🇪 德国-04
+      - 🇳🇱 荷兰-09
+      - 🇳🇱 荷兰-10
+      - 🇳🇱 荷兰-11
+      - 🇳🇱 荷兰-12
+      - 🇳🇱 荷兰-13
+      - 🇳🇱 荷兰-14
+      - 🇳🇱 荷兰-15
   - name: ⚡ 极速下载
     type: select
     proxies:
-      - 🇩🇪 德国-01
-      - 🇷🇺 俄罗斯-01
       - 🇳🇱 荷兰-01
+      - 🇳🇱 荷兰-02
+      - 🇳🇱 荷兰-03
+      - 🇳🇱 荷兰-04
+      - 🇩🇪 德国-01
+      - 🇩🇪 德国-02
+      - 🇳🇱 荷兰-05
+      - 🇳🇱 荷兰-06
+      - 🇩🇪 德国-03
+      - 🇳🇱 荷兰-07
+      - 🇺🇸 美国-01
+      - 🇳🇱 荷兰-08
+      - 🇩🇪 德国-04
+      - 🇳🇱 荷兰-09
+      - 🇳🇱 荷兰-10
+      - 🇳🇱 荷兰-11
+      - 🇳🇱 荷兰-12
+      - 🇳🇱 荷兰-13
+      - 🇳🇱 荷兰-14
+      - 🇳🇱 荷兰-15
 rules:
   - GEOIP,LAN,DIRECT,no-resolve
   - DOMAIN-SUFFIX,pinterest.com,🚀 节点选择
